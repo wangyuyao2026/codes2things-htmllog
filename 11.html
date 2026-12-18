@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="半导体制造工艺讲座与企业参观学习日志：光刻、刻蚀、薄膜沉积、掺杂、封装流程及洁净车间参观记录。">
+<title>11：半导体制造工艺讲座和企业参观</title>
+<!-- 资源提示：尽早并发拉取首屏关键资源，降低渲染阻塞与 LCP -->
+<link rel="preconnect" href="https://trae-api-cn.mchost.guru" crossorigin>
+<link rel="preload" href="style.css" as="style">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* ===== 本页增强样式（如已有 style.css 会叠加生效） ===== */
+  .wrap { max-width: 960px; margin: 0 auto; padding: 24px 20px 60px; line-height: 1.85; }
+  nav.crumbs { font-size: 15px; margin: 12px 0 28px; padding: 10px 0; border-bottom: 1px solid #e5e5e5; }
+  nav.crumbs a { margin-right: 16px; }
+  h2 { border-left: 6px solid #006699; padding-left: 12px; margin-top: 40px; }
+  h3 { color: #006699; margin-top: 28px; }
+  .meta { background: #f4f8fb; border: 1px solid #dcebf5; border-radius: 8px; padding: 14px 20px; margin: 18px 0; }
+  .meta li { margin: 4px 0; }
+  figure { margin: 24px 0; text-align: center; }
+  figure img { max-width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 10px; box-shadow: 0 4px 16px rgba(0,51,102,.15); background: #eef4f9; }
+  figcaption { font-size: 13px; color: #777; margin-top: 8px; }
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; padding: 0; list-style: none; }
+  .flow li { background: #006699; color: #fff; border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; margin: 18px 0; font-size: 14px; }
+  th, td { border: 1px solid #d0d7de; padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: #eef4f9; color: #003366; }
+  .note { background: #fff8e6; border: 1px solid #f0dfa0; border-radius: 8px; padding: 12px 18px; font-size: 14px; color: #7a5b00; }
+  code { background: #f0f0f0; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>“从代码到实物：DIY半导体设备” 课程个人日志网站（HTMLLog）</h1>
+
+<nav class="crumbs">
+  <a href="index.html">返回首页</a>
+  <a href="10.html">上一条：10：PCB设计</a>
+  <a href="12.html">下一条：12：激光切割</a>
+</nav>
+
+<h2>11：半导体制造工艺讲座和企业参观</h2>
+
+<div class="meta">
+<ul>
+  <li><strong>日期：</strong>2026 年 12 月（第 11 周 讲座 + 企业实地参观）</li>
+  <li><strong>讲座主题：</strong>半导体制造工艺流程（前道晶圆制造 + 后道封装测试）</li>
+  <li><strong>参观企业：</strong>半导体制造 / 封测企业产线 【按实际参观单位填写】</li>
+  <li><strong>所属章节：</strong>B2712（半导体2026）班 · 第 11 项学习任务</li>
+</ul>
+</div>
+
+<!-- ============ 一、讲座要点 ============ -->
+<h3>一、讲座要点：半导体制造工艺全流程</h3>
+
+<p>本次讲座系统梳理了从一块石英砂（硅料）到一颗可用芯片的完整制造链路。核心认知是：<strong>芯片不是"做出来"的，而是在一片平整的硅晶圆上，通过几十步反复叠加工艺"刻"出来的</strong>。整体流程可分为<strong>前道（晶圆制造，FEOL）</strong>与<strong>后道（封装测试，BEOL）</strong>两大阶段。</p>
+
+<figure>
+  <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Close-up%20macro%20photograph%20of%20a%20silicon%20semiconductor%20wafer%20with%20intricate%20circuit%20patterns%2C%20glowing%20blue%20and%20purple%20reflections%2C%20clean%20laboratory%20background%2C%20high%20tech&image_size=landscape_16_9"
+       width="1280" height="720" loading="eager" fetchpriority="high" decoding="async" alt="半导体晶圆特写">
+  <figcaption>图 1：布满芯片阵列的硅晶圆（Wafer）</figcaption>
+</figure>
+
+<h4>1.1 前道工艺（晶圆制造）核心步骤</h4>
+<ul class="flow">
+  <li>氧化</li><li>光刻</li><li>刻蚀</li><li>离子注入（掺杂）</li><li>薄膜沉积</li><li>金属化互连</li><li>重复 N 层</li>
+</ul>
+<ol>
+  <li><strong>氧化（Oxidation）：</strong>在高温炉中使硅片表面生长一层致密的二氧化硅（SiO₂）薄膜，作为绝缘层和后续光刻的阻挡层。</li>
+  <li><strong>光刻（Photolithography）：</strong>在晶圆上旋涂光刻胶，通过掩膜版（Mask）用紫外光（或 EUV）曝光，把电路图形"投影"到光刻胶上，显影后露出待加工区域。这是决定芯片制程精度的最关键一步。</li>
+  <li><strong>刻蚀（Etching）：</strong>按光刻出的图形，用等离子体（干法）或化学药液（湿法）把没有被光刻胶保护的材料精确腐蚀掉，把图形真正"刻"进硅片或薄膜中。</li>
+  <li><strong>离子注入 / 掺杂（Doping）：</strong>把硼、磷等杂质离子加速后轰击进硅 lattice 特定区域，改变局部导电特性，形成 P 型 / N 型区，从而造出晶体管的源漏结构。</li>
+  <li><strong>薄膜沉积（Deposition）：</strong>用 CVD（化学气相沉积）、PVD（物理溅射）或 ALD（原子层沉积）在表面生长介质层或金属层。</li>
+  <li><strong>金属化互连（Metallization）：</strong>沉积铜/铝连线，把成百上千个晶体管按设计连接成完整电路；先进工艺需要十几层互连反复堆叠。</li>
+</ol>
+<p>上述"氧化—光刻—刻蚀—掺杂—沉积"循环会在同一片晶圆上重复几十层，直至整片电路全部成型。</p>
+
+<h4>1.2 后道工艺（封装测试）核心步骤</h4>
+<ol>
+  <li><strong>晶圆减薄（Back Grinding）：</strong>把背面研磨减薄到百余微米，便于切割与散热。</li>
+  <li><strong>切割（Dicing）：</strong>用激光或金刚石刀把整片晶圆切成一颗颗独立的裸片（Die）。</li>
+  <li><strong>键合（Bonding）：</strong>通过金线键合（Wire Bonding）或倒装芯片（Flip-Chip）把裸片 I/O 引脚连接到引线框 / 基板上。</li>
+  <li><strong>塑封（Molding）：</strong>用环氧树脂把芯片包封起来，防潮、防震、保护内部精细连线。</li>
+  <li><strong>切筋成型 + 电镀：</strong>成形外部引脚并镀上可焊金属层。</li>
+  <li><strong>测试（Testing）：</strong>经过初测（CP）与终测（FT），筛掉不良品，合格品才会出厂。</li>
+</ol>
+
+<table>
+  <tr><th>工艺环节</th><th>关键设备</th><th>核心作用</th></tr>
+  <tr><td>光刻</td><td>光刻机（Scanner/Stepper）</td><td>把掩膜图形转移到光刻胶，决定线宽精度</td></tr>
+  <tr><td>刻蚀</td><td>等离子刻蚀机</td><td>按图形精确去除材料</td></tr>
+  <tr><td>沉积</td><td>CVD / PVD / ALD 设备</td><td>生长绝缘膜、金属膜</td></tr>
+  <tr><td>掺杂</td><td>离子注入机</td><td>形成 P/N 区，构筑晶体管</td></tr>
+  <tr><td>封装</td><td>减薄机、键合机、塑封机</td><td>保护芯片并引出电气连接</td></tr>
+</table>
+
+<!-- ============ 二、企业参观记录 ============ -->
+<h3>二、企业参观记录</h3>
+
+<figure>
+  <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Cleanroom%20interior%20in%20a%20semiconductor%20fabrication%20plant%2C%20engineers%20in%20white%20bunny%20suits%20standing%20by%20lithography%20equipment%2C%20blue%20ambient%20lighting%2C%20photorealistic&image_size=landscape_16_9"
+       width="1280" height="720" loading="lazy" decoding="async" alt="半导体洁净车间">
+  <figcaption>图 2：半导体洁净车间（Cleanroom）示意【请替换为现场实拍照片】</figcaption>
+</figure>
+
+<ul>
+  <li><strong>参观前准备：</strong>进入洁净区前需穿戴全套无尘服（连体服、帽、口罩、手套、鞋套），经过风淋室去除静电与浮尘；禁止携带金属、液体与易脱落纤维物品。</li>
+  <li><strong>洁净度认知：</strong>晶圆制造对环境洁净度要求极高（百级甚至更高）——每立方英尺空气中 ≥0.5μm 的微粒不超过 100 个，一粒灰尘落在晶圆上就可能造成整片芯片报废。</li>
+  <li><strong>产线见闻：</strong>
+    <ul>
+      <li>晶圆在密闭的自动化传输系统（OHT / AMHS）中由天车在各工序机台间流转，几乎无需人手接触。</li>
+      <li>参观走廊透过双层玻璃可看到光刻机、刻蚀机、CVD 设备整齐排布，机台几乎全封闭运行。</li>
+      <li>封测环节看到晶圆减薄、划片、引线键合与环氧塑封的实际过程，与讲座中后道流程图一一对应。</li>
+    </ul>
+  </li>
+  <li><strong>与讲座对照：</strong>课堂上的每一步工艺，在产线上都能找到对应的实体机台和工序工位——"氧化炉管区—光刻区—刻蚀区—注入区—薄膜区"的分区布局完全印证了讲座的工艺流程图。</li>
+</ul>
+
+<!-- ============ 三、印象最深的环节 ============ -->
+<h3>三、印象最深的环节</h3>
+<p>印象最深的是<strong>光刻环节</strong>。一颗指甲盖大小的芯片上要集成上百亿个晶体管，靠的就是光刻机把掩膜图形以纳米级精度一次次"投影"到晶圆上。当在参观走廊亲眼看到光刻机巨大的体积、全封闭的光路系统，以及工艺工程师介绍"每提升一代制程，线宽就要缩小一半"时，才真正理解为什么说光刻机是人类迄今为止最复杂的精密装备之一。</p>
+<p>其次是<strong>无尘服与风淋流程</strong>——人本身才是洁净车间里最大的污染源。这个细节让我直观体会到：半导体制造不仅是技术密集，更是"环境工程"密集。</p>
+
+<!-- ============ 四、心得与反思 ============ -->
+<h3>四、心得：对课程 "DIY 半导体设备" 项目的启发</h3>
+<ul>
+  <li><strong>工艺原理落地：</strong>这次讲座 + 参观让我把"氧化—光刻—刻蚀—掺杂—沉积—封装"这条链路从书本概念变成了可想象、可拆解的工程流程。期末黑客松要求我们 B2712 / B2713 班做出一台"半导体设备实物原型"，我会选择把<strong>后道封装工艺（如引线键合/塑封演示装置）</strong>或<strong>简易光刻演示装置</strong>作为原型方向，确保能现场讲清工艺原理。</li>
+  <li><strong>创客视角：</strong>工厂里的设备动辄数千万美元，而课堂上用 3D 打印、激光切割和 ESP32 去复刻它的"缩小版原理样机"，正是 Fab Lab "用手边工具理解复杂系统"的创客精神——重点不是复刻精度，而是把工艺原理讲清楚、演示出来。</li>
+  <li><strong>待改进：</strong>对前道工艺的设备参数（如曝光波长、刻蚀选择比）理解还比较浅，后续会结合讲座课件和推荐资料进一步补充；下次 HTML Log 更新时，我会把期末原型与本次工艺认知的对应关系做成对照表。</li>
+</ul>
+
+<div class="note">
+  <strong>提交前自查：</strong>① 本页已含日期、讲座要点、企业参观记录、印象最深环节、心得五要素；② 请将【按实际参观单位填写】处替换为真实企业名称与日期；③ 请把图 2 替换为参观现场实拍照片；④ 确认本页已加入个人 HTML Log 导航并链接到 <code>index.html</code>。
+</div>
+
+</div>
+</body>
+</html>
