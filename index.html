@@ -600,6 +600,11 @@ void move_steps(int32_t n, uint32_t v0, uint32_t vmax)
   <h3>项目介绍</h3>
   <p>使用 ESP32-S3、按键和 SG90 舵机搭建的控制装置，通过按键调节舵机转动角度，实现 <strong>0–180° 范围内连续转动</strong>。设备重启后可以<strong>保存并恢复上次的舵机位置</strong>，整个过程让我理解了脉冲信号控制舵机的基本原理。</p>
 
+  <figure>
+    <img src="images/midterm-servo.jpg" alt="中期项目实物：ESP32-S3 + SG90 舵机 + 按键控制装置" width="1280" height="960" loading="lazy" decoding="async">
+    <figcaption>中期项目实物：ESP32-S3 主控、SG90 舵机、双按键与降压供电模块</figcaption>
+  </figure>
+
   <blockquote>
     <p>核心学习点：舵机靠的不是电压大小，而是 <strong>20 ms 周期内高电平的宽度</strong>（约 0.5 ms → 0°，2.5 ms → 180°）。按键每次加/减一个角度步长，ESP32 用 LEDC 外设输出对应占空比，舵机就转到指定角度。</p>
   </blockquote>
