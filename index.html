@@ -594,7 +594,42 @@ void move_steps(int32_t n, uint32_t v0, uint32_t vmax)
 </template>
 
 <!-- 9 -->
-<template class="tpl" data-num="9" data-title="中期创客项目" data-en="MIDTERM PROJECT" data-date="2026-11-10" data-tags="旋涂机,中期,迭代"></template>
+<template class="tpl" data-num="9" data-title="中期创客项目" data-en="MIDTERM PROJECT" data-date="2026-12-19" data-tags="ESP32-S3,SG90舵机,按键,NVS保存,中期">
+  <p><strong>这是本学期的中期创客项目：</strong>一个用按键控制 SG90 舵机角度的小装置。目标是理解脉冲宽度（PWM）如何决定舵机的转角，并把 ESP32、按键、舵机、电源这几块首次完整地拼到一起。</p>
+
+  <h3>项目介绍</h3>
+  <p>使用 ESP32-S3、按键和 SG90 舵机搭建的控制装置，通过按键调节舵机转动角度，实现 <strong>0–180° 范围内连续转动</strong>。设备重启后可以<strong>保存并恢复上次的舵机位置</strong>，整个过程让我理解了脉冲信号控制舵机的基本原理。</p>
+
+  <blockquote>
+    <p>核心学习点：舵机靠的不是电压大小，而是 <strong>20 ms 周期内高电平的宽度</strong>（约 0.5 ms → 0°，2.5 ms → 180°）。按键每次加/减一个角度步长，ESP32 用 LEDC 外设输出对应占空比，舵机就转到指定角度。</p>
+  </blockquote>
+
+  <h3>物料清单（BOM）</h3>
+  <table>
+    <thead><tr><th>物料</th><th>作用</th></tr></thead>
+    <tbody>
+      <tr><td>ESP32-S3</td><td>主控，产生 PWM 脉冲、扫描按键、读写 NVS</td></tr>
+      <tr><td>SG90 舵机</td><td>执行器，0–180° 转动</td></tr>
+      <tr><td>双按键</td><td>加角度 / 减角度</td></tr>
+      <tr><td>12V 锂电池</td><td>主电源</td></tr>
+      <tr><td>降压模块</td><td>把 12V 降到 5V，给舵机和 ESP32 供电</td></tr>
+    </tbody>
+  </table>
+
+  <h3>关键实现</h3>
+  <ol>
+    <li><strong>舵机驱动：</strong>用 ESP32-S3 的 LEDC，50 Hz（周期 20 ms），占空比按 0–1023 映射到 0–180°。</li>
+    <li><strong>按键：</strong>加内部上拉，软件消抖 20 ms，按一次步进 5°。</li>
+    <li><strong>掉电保存：</strong>每次角度变化时写入 NVS（非易失存储），开机时读回并自动转到上次位置。</li>
+    <li><strong>电源：</strong>舵机启动瞬间电流较大，单独从降压模块取 5V，避免 ESP32 复位。</li>
+  </ol>
+
+  <h3>踩坑记录</h3>
+  <ul>
+    <li>第一次直接用 USB 供电，舵机一动 ESP32 就重启——原因是舵机启动电流把 5V 拉垮了，后来改成降压模块独立供电解决。</li>
+    <li>最初角度来回跳，是因为按键没消抖；加 20 ms 软件去抖后稳定。</li>
+  </ul>
+</template>
 
 <!-- 10 -->
 <template class="tpl" data-num="10" data-title="PCB 设计" data-en="PCB DESIGN" data-date="2026-11-17" data-tags="立创EDA,布线,打样">
